@@ -18,14 +18,14 @@ IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
 
 [Script]
 # ① 拦截点赞 / 收藏：不发往小红书，改为触发转存
-http-request ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/(like|collect) script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-拦截,requires-body=true,timeout=30,enable=true
+http-request ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/(like|collect) script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-拦截,requires-body=true,timeout=30,enable=true
 
 # ② 缓存帖子数据（含 xsec_token），供上面拦截时使用
-http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v6/homefeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-缓存首页,requires-body=true,timeout=30,enable=true
-http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/detailfeed/preload script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-缓存详情,requires-body=true,timeout=30,enable=true
-http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/imagefeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-缓存图片流,requires-body=true,timeout=30,enable=true
-http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v4/note/user/posted script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-缓存作者页,requires-body=true,timeout=30,enable=true
-http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v4/note/videofeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=8,tag=小红书转存-缓存视频流,requires-body=true,timeout=30,enable=true
+http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v6/homefeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-缓存首页,requires-body=true,timeout=30,enable=true
+http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/detailfeed/preload script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-缓存详情,requires-body=true,timeout=30,enable=true
+http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v1/note/imagefeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-缓存图片流,requires-body=true,timeout=30,enable=true
+http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v4/note/user/posted script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-缓存作者页,requires-body=true,timeout=30,enable=true
+http-response ^https?://[a-z0-9.-]*xiaohongshu\.com/api/sns/v4/note/videofeed script-path=http://192.168.31.183:11510/api/xhs/loon-xhs115.js?v=9,tag=小红书转存-缓存视频流,requires-body=true,timeout=30,enable=true
 
 [MitM]
 hostname = %APPEND% *.xiaohongshu.com
