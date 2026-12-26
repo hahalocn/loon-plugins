@@ -1,9 +1,9 @@
-// 京东去开屏广告 + 去开启通知弹窗 v2
+// 京东去开屏广告 + 去开启通知弹窗 v3
 // 挂 api.m.jd.com/client.action 响应：
 //  - functionId=start：开屏广告 images 置 showTimes=0、时间推到 2030
 //  - welcomeHome/basicConfig/getBubbleInfo 等：递归清掉含「开启通知」类文案的弹窗/气泡对象
 // 兼容 JSON 与整段 Base64 两种响应体。
-const VERSION = "v2";
+const VERSION = "v3";
 const url = $request.url || "";
 let body = $response.body || "";
 
@@ -39,6 +39,11 @@ function cleanNotice(node) {
       const v = node[k];
       if (POP_KEYS.test(k) && v && typeof v === "object") {
         node[k] = Array.isArray(v) ? [] : {};
+        continue;
+      }
+      if (typeof v === "string" && NOTICE_TEXT.test(v)) { delete node[k]; continue; }
+      if (/(push|notice|notification).*(guide|switch|enable|open|show)|(guide|switch).*(push|notice|notification)/i.test(k)) {
+        node[k] = typeof v === "boolean" ? false : (typeof v === "number" ? 0 : "0");
         continue;
       }
       if (v && typeof v === "object") {
