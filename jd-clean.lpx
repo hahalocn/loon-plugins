@@ -1,0 +1,10 @@
+#!name=京东去开屏与通知弹窗
+#!desc=[v1] 去京东开屏广告和「开启通知」引导弹窗（含物流进度通知）。需开启 MitM 并信任证书；请停用其他京东响应脚本避免冲突。
+#!author=hahalocn
+#!homepage=https://github.com/hahalocn/loon-plugins
+
+[Script]
+http-response ^https?://api\.m\.jd\.com/client\.action\?(?:[^&]*&)*functionId=(start|welcomeHome|basicConfig|getBubbleInfo|getBubbleFrequencyRuleInfo)(&|$) script-path=https://raw.githubusercontent.com/hahalocn/loon-plugins/main/loon-jd-clean.js?v=1,tag=京东去开屏与通知弹窗,requires-body=true,timeout=10,enable=true
+
+[MitM]
+hostname = %APPEND% api.m.jd.com
