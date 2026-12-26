@@ -1,9 +1,9 @@
-// 京东去开屏广告 + 去开启通知弹窗 v1
+// 京东去开屏广告 + 去开启通知弹窗 v2
 // 挂 api.m.jd.com/client.action 响应：
 //  - functionId=start：开屏广告 images 置 showTimes=0、时间推到 2030
 //  - welcomeHome/basicConfig/getBubbleInfo 等：递归清掉含「开启通知」类文案的弹窗/气泡对象
 // 兼容 JSON 与整段 Base64 两种响应体。
-const VERSION = "v1";
+const VERSION = "v2";
 const url = $request.url || "";
 let body = $response.body || "";
 
@@ -20,7 +20,7 @@ function b64encode(s) {
 }
 
 // 含这些文案的对象视为「开启通知」引导弹窗，整段删掉
-const NOTICE_TEXT = /开启通知|打开通知|通知提醒|及时获取.*(物流|进度)|物流进度.*通知|push.*(guide|notice)|notification.*(guide|prompt)/i;
+const NOTICE_TEXT = /开启通知|打开通知|打开系统通知|系统通知|去开启|通知提醒|及时获取.*(物流|进度)|物流进度.*通知|push.*(guide|notice)|notification.*(guide|prompt)/i;
 // 这些 key 出现即视为营销气泡/弹窗容器（值是对象或数组时清空）
 const POP_KEYS = /^(bubble|bubbleInfo|popWindow|popup|popUp|guideWindow|noticeGuide|pushGuide|notificationGuide|openNotification)$/i;
 
@@ -77,7 +77,7 @@ try {
   const text = isB64 ? b64decode(body.trim()) : body;
   let obj = JSON.parse(text);
   const fid = (url.match(/functionId=([A-Za-z0-9_]+)/) || [])[1] || "";
-  if (fid === "start") obj = cleanStart(obj);
+  if (fid === "start" || Array.isArray(obj.images)) obj = cleanStart(obj);
   obj = cleanNotice(obj);
   const out = JSON.stringify(obj);
   log(fid + " cleaned" + (isB64 ? " (base64)" : ""));
